@@ -10,9 +10,9 @@ export const site = {
   email: "cris.ibarra211@gmail.com", // placeholder
   socials: {
     github: "https://github.com/WhosCris",
-    linkedin: "https://linkedin.com/in/tu-usuario", // placeholder
-    x: "https://x.com/tu-usuario", // placeholder
-    youtube: "https://youtube.com/@tu-canal", // placeholder
+    linkedin: "https://www.linkedin.com/in/cristian-ibarra-a459bb22b/", // placeholder
+    Instagram: "https://www.instagram.com/wh01scr1s/", // placeholder
+    youtube: "https://www.youtube.com/@WhossCriss/featured", // placeholder
   },
   about: [
     "Priorizo código limpio y arquitecturas mantenibles: prefiero una solución simple que el equipo entienda y pueda evolucionar antes que una compleja que impresione. Cada decisión técnica la mido por su impacto en el negocio, no por la moda del momento.",
