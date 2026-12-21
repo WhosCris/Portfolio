@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import ProjectPreview from "@/components/ProjectPreview";
 import { projects } from "@/data/projects";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -28,25 +29,33 @@ export default async function ProjectPage({ params }: Props) {
     <>
       <Header />
       <main className="container narrow case">
-        <Link href="/#proyectos" className="link mono">← Proyectos</Link>
+        <Link href="/#proyectos" className="link mono">
+          ← Proyectos
+        </Link>
 
-        <h1>{p.title}</h1>
-        <p className="mono muted">{p.role}</p>
+        <div>
+          <h1>{p.title}</h1>
+          <p className="card__role mono">{p.role}</p>
+        </div>
 
         <ul className="badges" aria-label="Tecnologías">
           {p.stack.map((t) => (
-            <li key={t} className="mono badge">{t}</li>
+            <li key={t} className="badge">
+              {t}
+            </li>
           ))}
         </ul>
 
+        <ProjectPreview slug={p.slug} className="case__preview" />
+
         <section>
           <h2>Problema</h2>
-          <p>{p.summary.problem}</p>
+          <p className="muted">{p.summary.problem}</p>
         </section>
 
         <section>
           <h2>Solución</h2>
-          <p>{p.summary.solution}</p>
+          <p className="muted">{p.summary.solution}</p>
         </section>
 
         <section>
@@ -62,7 +71,12 @@ export default async function ProjectPage({ params }: Props) {
         </section>
 
         {p.url && (
-          <a className="btn btn--outline" href={p.url} target="_blank" rel="noreferrer">
+          <a
+            className="btn btn--outline"
+            href={p.url}
+            target="_blank"
+            rel="noreferrer"
+          >
             Visitar {p.url.replace("https://", "")}
           </a>
         )}

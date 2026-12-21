@@ -1,17 +1,39 @@
 import { site } from "@/data/site";
-import { GitHubIcon, LinkedInIcon } from "./Icons";
+import { ArrowUpRightIcon, GitHubIcon, LinkedInIcon } from "./Icons";
+import { DecodeText, TextReveal } from "./MotionEffects";
 
 export default function Hero() {
   return (
-    <section className="hero container">
-      <h1>{site.headline}</h1>
+    <section className="hero-split">
+      <div className="status-pill">
+        <span className="status-dot status-dot--pulse" aria-hidden="true" />
+        <DecodeText text={site.status} />
+      </div>
+
+      <h1>
+        <TextReveal trigger="load">{site.headline}</TextReveal>
+      </h1>
       <p className="lead">{site.subheadline}</p>
+
       <div className="cta-row">
-        <a href="#proyectos" className="btn btn--primary">Ver casos de estudio</a>
-        <a href={site.socials.github} className="btn btn--outline" target="_blank" rel="noreferrer">
+        <a href="#proyectos" className="btn btn--primary">
+          Ver casos de estudio
+          <ArrowUpRightIcon />
+        </a>
+        <a
+          href={site.socials.github}
+          className="btn btn--outline"
+          target="_blank"
+          rel="noreferrer"
+        >
           <GitHubIcon /> GitHub
         </a>
-        <a href={site.socials.linkedin} className="btn btn--outline" target="_blank" rel="noreferrer">
+        <a
+          href={site.socials.linkedin}
+          className="btn btn--outline"
+          target="_blank"
+          rel="noreferrer"
+        >
           <LinkedInIcon /> LinkedIn
         </a>
       </div>
