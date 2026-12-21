@@ -1,15 +1,24 @@
 import { projects } from "@/data/projects";
 import ProjectCard from "./ProjectCard";
+import { DecodeText, SectionDivider, StaggerGroup, StaggerItem, TextReveal } from "./MotionEffects";
 
 export default function Projects() {
+  const total = String(projects.length).padStart(2, "0");
+
   return (
-    <section id="proyectos" className="section container">
-      <h2>Proyectos destacados</h2>
-      <div className="stack-v">
-        {projects.map((p) => (
-          <ProjectCard key={p.slug} project={p} />
-        ))}
+    <section id="proyectos" className="section-compact">
+      <div className="section__head">
+        <h2><TextReveal>Proyectos destacados</TextReveal></h2>
+        <span className="section__counter"><DecodeText text={`[ 01 / ${total} ]`} /></span>
       </div>
+      <SectionDivider />
+      <StaggerGroup className="stack-v">
+        {projects.map((p) => (
+          <StaggerItem key={p.slug}>
+            <ProjectCard project={p} />
+          </StaggerItem>
+        ))}
+      </StaggerGroup>
     </section>
   );
 }

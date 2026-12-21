@@ -3,9 +3,10 @@ import type { NavLink } from "@/types";
 export const site = {
   name: "Cristian Ibarra",
   tag: "Backend & Systems",
+  status: "Disponible para proyectos",
   headline: "Construyo arquitecturas backend sólidas y productos que escalan.",
   subheadline:
-    "Estudiante de Ingeniería en Informática y desarrollador enfocado en backend, APIs, automatización y liderazgo técnico. Basado en Rancagua, Chile.",
+    "Estudiante de Ingeniería en Informática enfocado en backend, APIs, automatización y liderazgo técnico. Basado en Rancagua, Chile.",
   email: "cris.ibarra211@gmail.com", // placeholder
   socials: {
     github: "https://github.com/WhosCris",

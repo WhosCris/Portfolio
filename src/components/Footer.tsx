@@ -1,24 +1,67 @@
 import { site } from "@/data/site";
 import CopyEmail from "./CopyEmail";
+import { GitHubIcon, LinkedInIcon, XIcon, YouTubeIcon } from "./Icons";
+import { DecodeText, SectionDivider, TextReveal } from "./MotionEffects";
 
 export default function Footer() {
   const { github, linkedin, x, youtube } = site.socials;
   return (
-    <footer id="contacto" className="footer">
-      <div className="container footer__inner">
-        <h2>¿Tienes un proyecto o una idea?</h2>
-        <div className="cta-row">
-          <CopyEmail email={site.email} />
-          <span className="mono muted">{site.email}</span>
-        </div>
+    <footer className="site-footer">
+      <div className="container site-footer__inner">
+        <p className="mono muted small">
+          © {new Date().getFullYear()} {site.name} — {site.tag}
+        </p>
         <nav aria-label="Redes" className="footer__links mono">
-          <a href={github} target="_blank" rel="noreferrer">GitHub</a>
-          <a href={linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
-          <a href={x} target="_blank" rel="noreferrer">X</a>
-          <a href={youtube} target="_blank" rel="noreferrer">YouTube</a>
+          <a href={github} target="_blank" rel="noreferrer" aria-label="GitHub">
+            <GitHubIcon size={14} /> GitHub
+          </a>
+          <a href={linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">
+            <LinkedInIcon size={14} /> LinkedIn
+          </a>
+          <a href={x} target="_blank" rel="noreferrer" aria-label="X">
+            <XIcon size={14} /> X
+          </a>
+          <a href={youtube} target="_blank" rel="noreferrer" aria-label="YouTube">
+            <YouTubeIcon size={14} /> YouTube
+          </a>
         </nav>
-        <p className="mono muted small">© {new Date().getFullYear()} {site.name}</p>
       </div>
     </footer>
+  );
+}
+
+export function ContactCard() {
+  const { github, linkedin, x, youtube } = site.socials;
+  return (
+    <section id="contacto" className="contact-col">
+      <div className="section__head">
+        <h2><TextReveal>Contacto</TextReveal></h2>
+        <span className="section__counter">
+          <DecodeText text="[ 03 / 03 ]" />
+        </span>
+      </div>
+      <SectionDivider />
+      <div className="contact-card">
+        <h3>¿Tienes un proyecto o una idea?</h3>
+        <div className="cta-row cta-row--tight">
+          <CopyEmail email={site.email} />
+          <span className="mono muted small">{site.email}</span>
+        </div>
+        <nav aria-label="Redes de contacto" className="contact-socials">
+          <a href={github} target="_blank" rel="noreferrer">
+            <GitHubIcon size={16} /> GitHub
+          </a>
+          <a href={linkedin} target="_blank" rel="noreferrer">
+            <LinkedInIcon size={16} /> LinkedIn
+          </a>
+          <a href={x} target="_blank" rel="noreferrer">
+            <XIcon size={15} /> X
+          </a>
+          <a href={youtube} target="_blank" rel="noreferrer">
+            <YouTubeIcon size={16} /> YouTube
+          </a>
+        </nav>
+      </div>
+    </section>
   );
 }
