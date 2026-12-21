@@ -31,6 +31,7 @@ export const projects: Project[] = [
       },
     ],
   },
+  /*
   {
     slug: "aguacoop-api",
     title: "Aguacoop API",
@@ -60,6 +61,7 @@ export const projects: Project[] = [
       },
     ],
   },
+  */
   {
     slug: "workflow-tools",
     title: "Automated Workflow & Monitoring Tools",

@@ -285,8 +285,9 @@ export default function ProjectPreview({
   return (
     <div className={`project-preview ${className}`.trim()}>
       {slug === "tucarta3d" && <TuCarta3DWireframe />}
-      {slug === "aguacoop-api" && <ApiArchitectureWireframe />}
-      {slug !== "tucarta3d" && slug !== "aguacoop-api" && <WorkflowWireframe />}
+      {/* Aguacoop preview temporarily disabled while the project is in development. */}
+      {/* {slug === "aguacoop-api" && <ApiArchitectureWireframe />} */}
+      {slug !== "tucarta3d" && <WorkflowWireframe />}
     </div>
   );
 }
