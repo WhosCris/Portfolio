@@ -1,0 +1,27 @@
+import type { NavLink } from "@/types";
+
+export const site = {
+  name: "Cristian Ibarra",
+  tag: "Backend & Systems",
+  headline: "Construyo arquitecturas backend sólidas y productos que escalan.",
+  subheadline:
+    "Estudiante de Ingeniería en Informática y desarrollador enfocado en backend, APIs, automatización y liderazgo técnico. Basado en Rancagua, Chile.",
+  email: "cris.ibarra211@gmail.com", // placeholder
+  socials: {
+    github: "https://github.com/WhosCris",
+    linkedin: "https://linkedin.com/in/tu-usuario", // placeholder
+    x: "https://x.com/tu-usuario", // placeholder
+    youtube: "https://youtube.com/@tu-canal", // placeholder
+  },
+  about: [
+    "Priorizo código limpio y arquitecturas mantenibles: prefiero una solución simple que el equipo entienda y pueda evolucionar antes que una compleja que impresione. Cada decisión técnica la mido por su impacto en el negocio, no por la moda del momento.",
+    "Como CTO y tech lead trabajo codo a codo con el equipo: defino estándares, reviso código, organizo el trabajo en Scrum/Kanban y me meto a implementar cuando hace falta. Me interesa tanto el producto como la infraestructura que lo sostiene.",
+  ],
+};
+
+export const nav: NavLink[] = [
+  { label: "Proyectos", href: "/#proyectos" },
+  { label: "Stack", href: "/#stack" },
+  { label: "Experiencia", href: "/#experiencia" },
+  { label: "Contacto", href: "#contacto" },
+];
