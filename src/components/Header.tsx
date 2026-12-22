@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { site, nav } from "@/data/site";
 import useReducedMotionPreference from "./useReducedMotionPreference";
 
@@ -37,6 +38,7 @@ export default function Header() {
     links: nav.map((item) => item.label),
   });
   const reducedMotion = useReducedMotionPreference();
+  const prefersReducedMotion = useReducedMotion();
   const showingTerminal =
     phase === "typeTerminal" ||
     phase === "terminalPause" ||
@@ -178,6 +180,18 @@ export default function Header() {
               aria-label={l.label}
               onClick={() => setActive(l.href)}
             >
+              {active === l.href && (
+                <motion.span
+                  layoutId="active-pill"
+                  className="nav__active-pill"
+                  transition={
+                    prefersReducedMotion
+                      ? { duration: 0 }
+                      : { type: "spring", stiffness: 520, damping: 38, mass: 0.7 }
+                  }
+                />
+              )}
+              <span className="nav__active-dot" aria-hidden="true" />
               <span className={`nav__label${showingTerminal ? " mono" : ""}`}>
                 {display.links[index]}
               </span>
