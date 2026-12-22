@@ -122,7 +122,7 @@
 .projectCard {
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
-  min-height: 420px;
+  min-height: 390px;
   overflow: hidden;
 }
 
@@ -130,7 +130,7 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 40px;
+  padding: 32px 36px;
 }
 
 .metric {
@@ -151,23 +151,23 @@
 
 .projectCopy h1 {
   max-width: 620px;
-  font-size: clamp(38px, 5vw, 64px);
-  line-height: 1;
+  font-size: clamp(38px, 4vw, 52px);
+  line-height: 1.05;
 }
 
 .projectSummary {
   max-width: 620px;
-  margin: 20px 0 0;
+  margin: 14px 0 0;
   color: #a1a1aa;
-  font-size: 17px;
-  line-height: 1.75;
+  font-size: 16px;
+  line-height: 1.65;
 }
 
 .tags {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 40px;
+  margin-top: 22px;
 }
 
 .tags span {
@@ -179,56 +179,278 @@
   font-size: 11px;
 }
 
+.projectActions {
+  display: flex;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.primaryAction,
+.secondaryAction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  transition:
+    transform 160ms ease,
+    border-color 160ms ease,
+    background 160ms ease;
+}
+
+.primaryAction {
+  gap: 8px;
+  min-width: 118px;
+  background: #10b981;
+  color: #09090b;
+}
+
+.secondaryAction {
+  min-width: 92px;
+  border: 1px solid #32323a;
+  color: #f4f4f5;
+  background: transparent;
+  font-weight: 500;
+}
+
+.primaryAction:hover,
+.secondaryAction:hover {
+  transform: translateY(-1px);
+}
+
+.secondaryAction:hover {
+  border-color: #4a4a52;
+  background: #17171b;
+}
+
 .projectVisual {
   position: relative;
-  min-height: 420px;
+  min-height: 390px;
   border-left: 1px solid #26262b;
   background: #09090b;
 }
 
-.orbit {
+.deviceScene {
   position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
+  inset: 22px 24px 52px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 900px;
 }
 
-.orbitOuter,
-.orbitMiddle,
-.orbitInner,
-.orbitCore {
-  position: absolute;
-  display: block;
+.deviceFrame {
+  position: relative;
+  width: 210px;
+  height: 300px;
+  overflow: hidden;
+  border: 1px solid #3a3a42;
+  border-radius: 22px;
+  background: #111114;
+  transform: rotateY(-5deg) rotateX(1deg);
+  transform-origin: center;
 }
 
-.orbitOuter {
-  width: 176px;
-  height: 176px;
-  border: 1px solid #26262b;
+.deviceTopBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 38px;
+  padding: 0 14px;
+  border-bottom: 1px solid #26262b;
+  color: #a1a1aa;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 8px;
+}
+
+.deviceTopBar span:first-child {
+  color: #f4f4f5;
+  font-family: var(--font-sans), Inter, sans-serif;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.menuPreview {
+  height: 218px;
+  border-bottom: 1px solid #26262b;
+}
+
+.dishStage {
+  position: relative;
+  height: 158px;
+  overflow: hidden;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.025), transparent 58%),
+    #0d0d10;
+}
+
+.dishShadow {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  width: 110px;
+  height: 18px;
   border-radius: 50%;
+  background: rgba(0, 0, 0, 0.72);
+  transform: translateX(-50%);
 }
 
-.orbitMiddle {
-  width: 136px;
-  height: 136px;
-  border: 1px solid #32323a;
-  border-radius: 16px;
-  transform: rotate(12deg);
+.dishPlate {
+  position: absolute;
+  left: 50%;
+  bottom: 26px;
+  width: 128px;
+  height: 72px;
+  border: 1px solid #4a4a52;
+  border-radius: 50%;
+  background: #17171b;
+  transform: translateX(-50%);
 }
 
-.orbitInner {
-  width: 96px;
-  height: 96px;
-  border: 1px solid rgba(16, 185, 129, 0.42);
-  border-radius: 12px;
-  transform: rotate(-12deg);
+.dishPlate::before {
+  content: "";
+  position: absolute;
+  inset: 8px 10px;
+  border: 1px solid #28282e;
+  border-radius: 50%;
+  background: #101012;
 }
 
-.orbitCore {
-  width: 8px;
-  height: 8px;
+.dishFood {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: 23px;
+  width: 74px;
+  height: 36px;
+  border: 1px solid #5a5a62;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 45%, #d6c9a2 0 3px, transparent 4px),
+    radial-gradient(circle at 62% 55%, #b9aa80 0 4px, transparent 5px),
+    radial-gradient(ellipse at center, #a79b75 0 40%, #77705a 41% 58%, #3b3b3e 59%);
+  transform: translateX(-50%);
+}
+
+.dishLeafOne,
+.dishLeafTwo {
+  position: absolute;
+  z-index: 3;
+  width: 22px;
+  height: 9px;
+  border-radius: 100% 0 100% 0;
+  background: #10b981;
+}
+
+.dishLeafOne {
+  right: 28px;
+  bottom: 44px;
+  transform: rotate(-24deg);
+}
+
+.dishLeafTwo {
+  left: 32px;
+  bottom: 38px;
+  background: #719b78;
+  transform: rotate(18deg);
+}
+
+.arBadge {
+  position: absolute;
+  z-index: 4;
+  right: 10px;
+  bottom: 9px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding: 0 8px;
+  border: 1px solid rgba(16, 185, 129, 0.5);
+  border-radius: 999px;
+  background: #111114;
+  color: #f4f4f5;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 8px;
+}
+
+.arBadge span {
+  width: 5px;
+  height: 5px;
   border-radius: 50%;
   background: #10b981;
+}
+
+.menuInfo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  padding: 0 14px;
+  background: #111114;
+}
+
+.menuInfo h3 {
+  margin: 3px 0 0;
+  color: #f4f4f5;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.menuInfo strong {
+  color: #10b981;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 9px;
+}
+
+.menuIndex {
+  color: #71717a;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 7px;
+}
+
+.deviceMetrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  height: 44px;
+  align-items: center;
+  color: #71717a;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 7px;
+  text-align: center;
+}
+
+.deviceMetrics span:nth-child(2) {
+  color: #10b981;
+}
+
+.qrCard {
+  position: absolute;
+  right: 10px;
+  bottom: 50px;
+  width: 94px;
+  padding: 8px 8px 7px;
+  border: 1px solid #32323a;
+  border-radius: 10px;
+  background: #111114;
+  transform: translateZ(20px);
+}
+
+.qrLabel {
+  display: block;
+  margin-bottom: 6px;
+  color: #71717a;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 7px;
+  text-align: center;
+}
+
+.qrCode {
+  display: block;
+  width: 62px;
+  height: 62px;
+  margin: 0 auto;
 }
 
 .visualFooter {
@@ -487,9 +709,21 @@
   }
 
   .projectVisual {
-    min-height: 280px;
+    min-height: 360px;
     border-top: 1px solid #26262b;
     border-left: 0;
+  }
+
+  .deviceScene {
+    inset: 22px 24px 52px;
+  }
+
+  .deviceFrame {
+    width: 200px;
+  }
+
+  .qrCard {
+    right: 32px;
   }
 
   .architectureGrid {

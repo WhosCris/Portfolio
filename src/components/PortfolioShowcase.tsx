@@ -164,14 +164,88 @@ export default function PortfolioShowcase() {
                         <span key={item}>{item}</span>
                       ))}
                     </div>
+                    <div className={styles.projectActions}>
+                      <a
+                        href="https://tucarta3d.cl"
+                        target="_blank"
+                        rel="noreferrer"
+                        className={styles.primaryAction}
+                      >
+                        Ver demo <ArrowIcon />
+                      </a>
+                      <a
+                        href={site.socials.github}
+                        target="_blank"
+                        rel="noreferrer"
+                        className={styles.secondaryAction}
+                      >
+                        GitHub
+                      </a>
+                    </div>
                   </div>
 
                   <div className={styles.projectVisual}>
-                    <div className={styles.orbit} aria-hidden="true">
-                      <span className={styles.orbitOuter} />
-                      <span className={styles.orbitMiddle} />
-                      <span className={styles.orbitInner} />
-                      <span className={styles.orbitCore} />
+                    <div className={styles.deviceScene} aria-label="Vista previa de TuCarta3D">
+                      <div className={styles.deviceFrame}>
+                        <div className={styles.deviceTopBar}>
+                          <span>TuCarta3D</span>
+                          <span>12:42</span>
+                        </div>
+                        <div className={styles.menuPreview}>
+                          <div className={styles.dishStage}>
+                            <span className={styles.dishShadow} />
+                            <span className={styles.dishPlate}>
+                              <span className={styles.dishFood} />
+                              <span className={styles.dishLeafOne} />
+                              <span className={styles.dishLeafTwo} />
+                            </span>
+                            <span className={styles.arBadge}>
+                              <span />
+                              Ver en AR
+                            </span>
+                          </div>
+                          <div className={styles.menuInfo}>
+                            <div>
+                              <span className={styles.menuIndex}>PLATO 03</span>
+                              <h3>Risotto artesanal</h3>
+                            </div>
+                            <strong>$14.900</strong>
+                          </div>
+                        </div>
+                        <div className={styles.deviceMetrics}>
+                          <span>WEBXR</span>
+                          <span>GLB</span>
+                          <span>3.2 MB</span>
+                        </div>
+                      </div>
+
+                      <div className={styles.qrCard}>
+                        <span className={styles.qrLabel}>ESCANEAR CARTA</span>
+                        <svg
+                          aria-label="Código QR de demostración"
+                          viewBox="0 0 72 72"
+                          className={styles.qrCode}
+                        >
+                          <rect width="72" height="72" rx="5" fill="#f4f4f5" />
+                          <rect x="7" y="7" width="18" height="18" rx="2" fill="#111114" />
+                          <rect x="11" y="11" width="10" height="10" rx="1" fill="#f4f4f5" />
+                          <rect x="47" y="7" width="18" height="18" rx="2" fill="#111114" />
+                          <rect x="51" y="11" width="10" height="10" rx="1" fill="#f4f4f5" />
+                          <rect x="7" y="47" width="18" height="18" rx="2" fill="#111114" />
+                          <rect x="11" y="51" width="10" height="10" rx="1" fill="#f4f4f5" />
+                          <rect x="29" y="7" width="6" height="6" fill="#111114" />
+                          <rect x="37" y="17" width="6" height="6" fill="#111114" />
+                          <rect x="29" y="29" width="6" height="6" fill="#111114" />
+                          <rect x="41" y="29" width="6" height="6" fill="#111114" />
+                          <rect x="53" y="29" width="12" height="6" fill="#111114" />
+                          <rect x="29" y="41" width="12" height="6" fill="#111114" />
+                          <rect x="47" y="41" width="6" height="6" fill="#111114" />
+                          <rect x="59" y="47" width="6" height="6" fill="#111114" />
+                          <rect x="47" y="53" width="6" height="12" fill="#111114" />
+                          <rect x="35" y="59" width="6" height="6" fill="#111114" />
+                          <rect x="29" y="53" width="6" height="6" fill="#111114" />
+                        </svg>
+                      </div>
                     </div>
                     <div className={styles.visualFooter}>
                       <span>3D / WEBXR</span>
