@@ -1,10 +1,10 @@
 import { site } from "@/data/site";
 import CopyEmail from "./CopyEmail";
-import { GitHubIcon, LinkedInIcon, XIcon, YouTubeIcon } from "./Icons";
+import { GitHubIcon, LinkedInIcon, InstagramIcon, YouTubeIcon } from "./Icons";
 import { DecodeText, SectionDivider, TextReveal } from "./MotionEffects";
 
 export default function Footer() {
-  const { github, linkedin, x, youtube } = site.socials;
+  const { github, linkedin, Instagram, youtube } = site.socials;
   return (
     <footer className="site-footer">
       <div className="container site-footer__inner">
@@ -18,8 +18,8 @@ export default function Footer() {
           <a href={linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">
             <LinkedInIcon size={14} /> LinkedIn
           </a>
-          <a href={x} target="_blank" rel="noreferrer" aria-label="X">
-            <XIcon size={14} /> X
+          <a href={Instagram} target="_blank" rel="noreferrer" aria-label="Instagram">
+            <InstagramIcon size={14} /> Instagram
           </a>
           <a href={youtube} target="_blank" rel="noreferrer" aria-label="YouTube">
             <YouTubeIcon size={14} /> YouTube
@@ -31,7 +31,7 @@ export default function Footer() {
 }
 
 export function ContactCard() {
-  const { github, linkedin, x, youtube } = site.socials;
+  const { github, linkedin, Instagram, youtube } = site.socials;
   return (
     <section id="contacto" className="contact-col">
       <div className="section__head">
@@ -54,8 +54,8 @@ export function ContactCard() {
           <a href={linkedin} target="_blank" rel="noreferrer">
             <LinkedInIcon size={16} /> LinkedIn
           </a>
-          <a href={x} target="_blank" rel="noreferrer">
-            <XIcon size={15} /> X
+          <a href={Instagram} target="_blank" rel="noreferrer">
+            <InstagramIcon size={15} /> Instagram
           </a>
           <a href={youtube} target="_blank" rel="noreferrer">
             <YouTubeIcon size={16} /> YouTube
