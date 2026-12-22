@@ -1,0 +1,551 @@
+.showcase {
+  min-height: 100svh;
+  background: #09090b;
+  color: #f4f4f5;
+  padding: 24px 24px 64px;
+}
+
+.inner {
+  width: min(100%, 1120px);
+  margin: 0 auto;
+}
+
+.pillHeader {
+  position: sticky;
+  top: 18px;
+  z-index: 20;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 48px;
+}
+
+.pillNav {
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 6px;
+  border: 1px solid #26262b;
+  border-radius: 999px;
+  background: #111114;
+}
+
+.pillItems {
+  display: flex;
+  align-items: center;
+}
+
+.pillButton {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #a1a1aa;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 160ms ease;
+}
+
+.pillButton:hover,
+.pillButton.active {
+  color: #f4f4f5;
+}
+
+.activeIndicator {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 1px solid #32323a;
+  border-radius: 999px;
+  background: #1f1f24;
+}
+
+.pillDot {
+  width: 6px;
+  height: 6px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #10b981;
+  opacity: 0;
+}
+
+.pillDotActive {
+  opacity: 1;
+}
+
+.pillLabel {
+  white-space: nowrap;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 68px;
+  height: 38px;
+  margin-left: 4px;
+  padding-left: 12px;
+  border-left: 1px solid #26262b;
+  color: #71717a;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 10px;
+}
+
+.status span:first-child {
+  color: #10b981;
+}
+
+.statusDivider {
+  margin: 0 6px;
+  color: #71717a;
+}
+
+.view {
+  width: 100%;
+}
+
+.projectCard,
+.architectureCard,
+.stackCard,
+.contactCard {
+  border: 1px solid #26262b;
+  border-radius: 16px;
+  background: #111114;
+}
+
+.projectCard {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  min-height: 420px;
+  overflow: hidden;
+}
+
+.projectCopy {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 40px;
+}
+
+.metric {
+  margin: 0 0 20px;
+  color: #10b981;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+}
+
+.projectCopy h1,
+.architectureCard h2,
+.stackCard h2,
+.contactCard h2 {
+  margin: 0;
+  color: #f4f4f5;
+  letter-spacing: -0.04em;
+}
+
+.projectCopy h1 {
+  max-width: 620px;
+  font-size: clamp(38px, 5vw, 64px);
+  line-height: 1;
+}
+
+.projectSummary {
+  max-width: 620px;
+  margin: 20px 0 0;
+  color: #a1a1aa;
+  font-size: 17px;
+  line-height: 1.75;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 40px;
+}
+
+.tags span {
+  padding: 6px 12px;
+  border: 1px solid #26262b;
+  border-radius: 999px;
+  color: #a1a1aa;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px;
+}
+
+.projectVisual {
+  position: relative;
+  min-height: 420px;
+  border-left: 1px solid #26262b;
+  background: #09090b;
+}
+
+.orbit {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.orbitOuter,
+.orbitMiddle,
+.orbitInner,
+.orbitCore {
+  position: absolute;
+  display: block;
+}
+
+.orbitOuter {
+  width: 176px;
+  height: 176px;
+  border: 1px solid #26262b;
+  border-radius: 50%;
+}
+
+.orbitMiddle {
+  width: 136px;
+  height: 136px;
+  border: 1px solid #32323a;
+  border-radius: 16px;
+  transform: rotate(12deg);
+}
+
+.orbitInner {
+  width: 96px;
+  height: 96px;
+  border: 1px solid rgba(16, 185, 129, 0.42);
+  border-radius: 12px;
+  transform: rotate(-12deg);
+}
+
+.orbitCore {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10b981;
+}
+
+.visualFooter {
+  position: absolute;
+  right: 24px;
+  bottom: 24px;
+  left: 24px;
+  display: flex;
+  justify-content: space-between;
+  color: #71717a;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 10px;
+}
+
+.activeStatus {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #10b981;
+}
+
+.activeStatus span,
+.availability span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #10b981;
+}
+
+.architectureCard,
+.stackCard,
+.contactCard {
+  min-height: 420px;
+  padding: 40px;
+}
+
+.architectureCard {
+  position: relative;
+  overflow: hidden;
+}
+
+.architectureCard::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 1px;
+  height: 100%;
+  background: #10b981;
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 240ms ease;
+}
+
+.architectureCard:hover::before {
+  transform: scaleY(1);
+}
+
+.architectureCard h2,
+.stackCard h2,
+.contactCard h2 {
+  max-width: 760px;
+  font-size: clamp(28px, 4vw, 44px);
+  line-height: 1.15;
+}
+
+.architectureGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  margin-top: 32px;
+  overflow: hidden;
+  border: 1px solid #26262b;
+  border-radius: 12px;
+  background: #26262b;
+}
+
+.architectureItem {
+  min-height: 156px;
+  padding: 20px;
+  background: #09090b;
+  transition: background 180ms ease;
+}
+
+.architectureItem:hover {
+  background: #111114;
+}
+
+.architectureItem > span,
+.stackRow > div > span {
+  color: #71717a;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 10px;
+}
+
+.architectureItem h3 {
+  margin: 24px 0 8px;
+  color: #f4f4f5;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.architectureItem p {
+  margin: 0;
+  color: #a1a1aa;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.stackList {
+  margin-top: 32px;
+  border-top: 1px solid #26262b;
+  border-bottom: 1px solid #26262b;
+}
+
+.stackRow {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  align-items: center;
+  min-height: 72px;
+  border-bottom: 1px solid #26262b;
+}
+
+.stackRow:last-child {
+  border-bottom: 0;
+}
+
+.stackRow > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.stackRow h3,
+.stackRow p {
+  margin: 0;
+  color: #f4f4f5;
+  font-size: 14px;
+}
+
+.stackRow p {
+  color: #a1a1aa;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.contactCard {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.contactFooter {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 48px;
+}
+
+.availability {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #a1a1aa;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+}
+
+.contactLinks {
+  display: flex;
+  gap: 8px;
+}
+
+.contactLinks a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  border: 1px solid #26262b;
+  border-radius: 999px;
+  color: #a1a1aa;
+  font-size: 13px;
+  transition:
+    color 160ms ease,
+    border-color 160ms ease;
+}
+
+.contactLinks a:hover {
+  border-color: #32323a;
+  color: #f4f4f5;
+}
+
+.arrowIcon {
+  width: 14px;
+  height: 14px;
+  transition: transform 160ms ease;
+}
+
+.contactLinks a:hover .arrowIcon {
+  transform: translateX(2px);
+}
+
+@media (max-width: 780px) {
+  .showcase {
+    padding: 16px 16px 48px;
+  }
+
+  .pillHeader {
+    top: 10px;
+    margin-bottom: 32px;
+  }
+
+  .pillNav {
+    width: 100%;
+    min-height: 50px;
+  }
+
+  .pillItems {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .pillButton {
+    flex: 1;
+    justify-content: center;
+    min-width: 0;
+    padding: 0 8px;
+  }
+
+  .pillDot {
+    display: none;
+  }
+
+  .pillLabel {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .status {
+    min-width: 58px;
+    padding-left: 8px;
+  }
+
+  .projectCard {
+    grid-template-columns: 1fr;
+  }
+
+  .projectCopy,
+  .architectureCard,
+  .stackCard,
+  .contactCard {
+    padding: 24px;
+  }
+
+  .projectVisual {
+    min-height: 280px;
+    border-top: 1px solid #26262b;
+    border-left: 0;
+  }
+
+  .architectureGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .architectureItem {
+    min-height: 140px;
+  }
+
+  .stackRow {
+    grid-template-columns: 150px 1fr;
+  }
+
+  .contactFooter {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 520px) {
+  .pillLabel {
+    font-size: 11px;
+  }
+
+  .status {
+    display: none;
+  }
+
+  .projectCopy h1 {
+    font-size: 38px;
+  }
+
+  .stackRow {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 16px 0;
+  }
+
+  .contactLinks {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .contactLinks a {
+    flex: 1;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pillButton,
+  .architectureCard::before,
+  .architectureItem,
+  .contactLinks a,
+  .arrowIcon {
+    transition: none;
+  }
+}
