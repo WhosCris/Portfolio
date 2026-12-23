@@ -94,7 +94,7 @@ export default function ProjectCard({ project: p }: { project: Project }) {
           }
         >
           <div
-            className="card__main project-card__face project-card__face--front"
+            className={`card__main project-card__face project-card__face--front${flipped ? " project-card__face--inactive" : ""}`}
             aria-hidden={flipped}
             inert={flipped}
           >
@@ -171,7 +171,7 @@ export default function ProjectCard({ project: p }: { project: Project }) {
 
           <section
             id={detailsId}
-            className="card__main project-card__face project-card__face--back"
+            className={`card__main project-card__face project-card__face--back${flipped ? "" : " project-card__face--inactive"}`}
             aria-label={`Detalle técnico de ${p.title}`}
             aria-hidden={!flipped}
             inert={!flipped}

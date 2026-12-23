@@ -808,29 +808,40 @@ button {
 }
 
 .project-card__flip {
+  position: relative;
   min-width: 0;
   min-height: 420px;
   perspective: 1200px;
 }
 
 .project-card__flipper {
-  display: grid;
-  grid-template-areas: "face";
+  position: relative;
   min-height: 420px;
   transform-style: preserve-3d;
 }
 
 .project-card__face {
-  grid-area: face;
   min-width: 0;
   min-height: 420px;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
 }
 
+.project-card__face--front {
+  position: relative;
+  transform: rotateY(0deg);
+}
+
 .project-card__face--back {
+  position: absolute;
+  inset: 0;
   transform: rotateY(180deg);
   overflow: hidden;
+}
+
+.project-card__face--inactive {
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .project-card__toggle {
@@ -915,9 +926,12 @@ button {
 }
 
 .project-card__typed {
+  flex: 1 1 auto;
   min-height: 116px;
   max-height: 150px;
-  overflow: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   color: #aeb4be;
   font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
   font-size: 0.72rem;
