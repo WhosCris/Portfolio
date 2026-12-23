@@ -9,7 +9,7 @@ import TypewriterText from "./TypewriterText";
 
 export default function About() {
   return (
-    <section id="experiencia" className="about-col">
+    <section id="experiencia" className="about-col scroll-mt-24">
       <div className="section__head">
         <h2>
           <TextReveal>

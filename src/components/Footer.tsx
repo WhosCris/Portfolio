@@ -34,7 +34,7 @@ export default function Footer() {
 export function ContactCard() {
   const { github, linkedin, Instagram, youtube } = site.socials;
   return (
-    <section id="contacto" className="contact-col">
+    <section id="contacto" className="contact-col scroll-mt-24">
       <div className="section__head">
         <h2>
           <TextReveal>

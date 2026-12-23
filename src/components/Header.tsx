@@ -118,8 +118,20 @@ export default function Header() {
 
     if (!elements.length) return;
 
+    const contact = nav.find((item) => item.href.endsWith("#contacto"));
+    const updateActiveAtPageEnd = () => {
+      const atPageEnd =
+        window.innerHeight + window.scrollY >= document.body.offsetHeight - 50;
+      if (atPageEnd && contact) {
+        setActive(contact.href);
+        return true;
+      }
+      return false;
+    };
+
     const observer = new IntersectionObserver(
       (entries) => {
+        if (updateActiveAtPageEnd()) return;
         const visible = entries
           .filter((e) => e.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
@@ -132,8 +144,20 @@ export default function Header() {
       { rootMargin: "-25% 0px -55% 0px", threshold: [0.1, 0.4, 0.7] }
     );
 
+    const handleScroll = () => {
+      updateActiveAtPageEnd();
+    };
+
     elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleScroll);
+    updateActiveAtPageEnd();
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
+    };
   }, [pathname]);
 
   return (
