@@ -2,19 +2,17 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import type { Project } from "@/types";
 import ProjectPreview from "./ProjectPreview";
 import useReducedMotionPreference from "./useReducedMotionPreference";
+import TypewriterText from "./TypewriterText";
 
 type DetailMode = "architecture" | "tradeoffs";
 
 export default function ProjectCard({ project: p }: { project: Project }) {
   const [flipped, setFlipped] = useState(false);
   const [detailMode, setDetailMode] = useState<DetailMode>("architecture");
-  const [typedText, setTypedText] = useState("");
-  const timerRef = useRef<number | null>(null);
-  const typedTextRef = useRef("");
   const reducedMotion = useReducedMotionPreference();
   const decisionPreview = p.decisions.map((d) => d.title).join(", ");
   const detailText = useMemo(
@@ -29,56 +27,6 @@ export default function ProjectCard({ project: p }: { project: Project }) {
     [detailMode, p.decisions],
   );
   const detailsId = `project-details-${p.slug}`;
-
-  useEffect(() => {
-    let cancelled = false;
-
-    if (timerRef.current !== null) {
-      window.clearTimeout(timerRef.current);
-      timerRef.current = null;
-    }
-
-    const updateText = (value: string) => {
-      typedTextRef.current = value;
-      setTypedText(value);
-    };
-
-    if (!flipped) {
-      updateText("");
-    } else if (reducedMotion) {
-      updateText(detailText);
-    } else {
-      const typeNext = (index: number) => {
-        if (cancelled) return;
-        if (index >= detailText.length) return;
-
-        updateText(detailText.slice(0, index + 1));
-        timerRef.current = window.setTimeout(() => typeNext(index + 1), 9);
-      };
-
-      const eraseNext = () => {
-        if (cancelled) return;
-        const current = typedTextRef.current;
-        if (current.length === 0) {
-          typeNext(0);
-          return;
-        }
-
-        updateText(current.slice(0, -1));
-        timerRef.current = window.setTimeout(eraseNext, 4);
-      };
-
-      eraseNext();
-    }
-
-    return () => {
-      cancelled = true;
-      if (timerRef.current !== null) {
-        window.clearTimeout(timerRef.current);
-        timerRef.current = null;
-      }
-    };
-  }, [detailText, flipped, reducedMotion]);
 
   return (
     <article className="card">
@@ -100,10 +48,14 @@ export default function ProjectCard({ project: p }: { project: Project }) {
           >
             <header className="card__head">
               <div className="card__heading">
-                <h3>{p.title}</h3>
+                <h3>
+                  <TypewriterText text={p.title} speed={30} />
+                </h3>
                 <span className="card-status mono" aria-hidden="true">[ 200 OK ]</span>
               </div>
-              <p className="card__role">{p.role}</p>
+              <p className="card__role">
+                <TypewriterText text={p.role} speed={13} />
+              </p>
             </header>
 
             <ul className="badges" aria-label="Tecnologías">
@@ -116,12 +68,16 @@ export default function ProjectCard({ project: p }: { project: Project }) {
 
             <dl className="ps">
               <div>
-                <dt>Problema</dt>
-                <dd>{p.summary.problem}</dd>
+                <dt><TypewriterText text="Problema" speed={30} /></dt>
+                <dd>
+                  <TypewriterText text={p.summary.problem} speed={13} />
+                </dd>
               </div>
               <div>
-                <dt>Solución</dt>
-                <dd>{p.summary.solution}</dd>
+                <dt><TypewriterText text="Solución" speed={30} /></dt>
+                <dd>
+                  <TypewriterText text={p.summary.solution} speed={13} />
+                </dd>
               </div>
             </dl>
 
@@ -136,8 +92,12 @@ export default function ProjectCard({ project: p }: { project: Project }) {
               <ul>
                 {p.decisions.map((d) => (
                   <li key={d.title}>
-                    <strong>{d.title}</strong>
-                    <span>{d.detail}</span>
+                    <strong>
+                      <TypewriterText text={d.title} speed={30} />
+                    </strong>
+                    <span>
+                      <TypewriterText text={d.detail} speed={13} />
+                    </span>
                   </li>
                 ))}
               </ul>
@@ -179,8 +139,12 @@ export default function ProjectCard({ project: p }: { project: Project }) {
             <div className="project-card__back-head">
               <div>
                 <p className="project-card__eyebrow mono">DETALLE TÉCNICO</p>
-                <h3>{p.title}</h3>
-                <p className="card__role">{p.role}</p>
+                <h3>
+                  <TypewriterText text={p.title} speed={30} active={flipped} />
+                </h3>
+                <p className="card__role">
+                  <TypewriterText text={p.role} speed={13} active={flipped} />
+                </p>
               </div>
               <button
                 className="project-card__toggle project-card__back-toggle"
@@ -210,9 +174,13 @@ export default function ProjectCard({ project: p }: { project: Project }) {
               </button>
             </div>
 
-            <pre className="project-card__typed" aria-live="polite">
-              {typedText}
-              {!reducedMotion && flipped && <span aria-hidden="true" className="project-card__cursor">▋</span>}
+            <pre className="project-card__typed">
+              <TypewriterText
+                text={detailText}
+                speed={13}
+                active={flipped}
+                eraseBeforeWrite
+              />
             </pre>
 
             <div className="project-card__metrics">

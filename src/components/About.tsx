@@ -5,12 +5,17 @@ import {
   StaggerItem,
   TextReveal,
 } from "./MotionEffects";
+import TypewriterText from "./TypewriterText";
 
 export default function About() {
   return (
     <section id="experiencia" className="about-col">
       <div className="section__head">
-        <h2><TextReveal>Sobre mí / Filosofía</TextReveal></h2>
+        <h2>
+          <TextReveal>
+            <TypewriterText text="Sobre mí / Filosofía" speed={30} />
+          </TextReveal>
+        </h2>
       </div>
       <SectionDivider />
       <StaggerGroup className="about-prose">
@@ -19,7 +24,9 @@ export default function About() {
             <span className="about-entry__status mono" aria-hidden="true">
               [ active ]
             </span>
-            <p>{p}</p>
+            <p>
+              <TypewriterText text={p} speed={13} />
+            </p>
           </StaggerItem>
         ))}
       </StaggerGroup>

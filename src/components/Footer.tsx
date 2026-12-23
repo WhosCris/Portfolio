@@ -2,6 +2,7 @@ import { site } from "@/data/site";
 import CopyEmail from "./CopyEmail";
 import { GitHubIcon, LinkedInIcon, InstagramIcon, YouTubeIcon } from "./Icons";
 import { DecodeText, SectionDivider, TextReveal } from "./MotionEffects";
+import TypewriterText from "./TypewriterText";
 
 export default function Footer() {
   const { github, linkedin, Instagram, youtube } = site.socials;
@@ -35,14 +36,20 @@ export function ContactCard() {
   return (
     <section id="contacto" className="contact-col">
       <div className="section__head">
-        <h2><TextReveal>Contacto</TextReveal></h2>
+        <h2>
+          <TextReveal>
+            <TypewriterText text="Contacto" speed={30} />
+          </TextReveal>
+        </h2>
         <span className="section__counter">
           <DecodeText text="[ 03 / 03 ]" />
         </span>
       </div>
       <SectionDivider />
       <div className="contact-card">
-        <h3>¿Tienes un proyecto o una idea?</h3>
+        <h3>
+          <TypewriterText text="¿Tienes un proyecto o una idea?" speed={30} />
+        </h3>
         <div className="cta-row cta-row--tight">
           <CopyEmail email={site.email} />
           <span className="mono muted small">{site.email}</span>

@@ -940,10 +940,6 @@ button {
   overflow-wrap: anywhere;
 }
 
-.project-card__cursor {
-  color: #10b981;
-}
-
 .project-card__metrics {
   display: flex;
   align-items: center;
