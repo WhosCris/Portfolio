@@ -1,6 +1,7 @@
 import { site } from "@/data/site";
 import { ArrowUpRightIcon, GitHubIcon, LinkedInIcon } from "./Icons";
 import { DecodeText, TextReveal } from "./MotionEffects";
+import TypewriterText from "./TypewriterText";
 
 export default function Hero() {
   return (
@@ -11,9 +12,13 @@ export default function Hero() {
       </div>
 
       <h1>
-        <TextReveal trigger="load">{site.headline}</TextReveal>
+        <TextReveal trigger="load">
+          <TypewriterText text={site.headline} speed={30} />
+        </TextReveal>
       </h1>
-      <p className="lead">{site.subheadline}</p>
+      <p className="lead">
+        <TypewriterText text={site.subheadline} speed={13} />
+      </p>
 
       <div className="cta-row">
         <a href="#proyectos" className="btn btn--primary">

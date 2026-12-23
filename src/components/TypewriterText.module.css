@@ -1,0 +1,43 @@
+.typewriter {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 100%;
+}
+
+.reserved,
+.output {
+  display: block;
+  white-space: inherit;
+  overflow-wrap: inherit;
+}
+
+.reserved {
+  visibility: hidden;
+}
+
+.output {
+  position: absolute;
+  inset: 0;
+}
+
+.cursor {
+  display: inline-block;
+  width: 2px;
+  height: 0.9em;
+  margin-left: 2px;
+  background: #10b981;
+  vertical-align: -0.08em;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

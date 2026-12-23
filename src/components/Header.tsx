@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { site, nav } from "@/data/site";
 import useReducedMotionPreference from "./useReducedMotionPreference";
 
@@ -37,6 +38,7 @@ export default function Header() {
     links: nav.map((item) => item.label),
   });
   const reducedMotion = useReducedMotionPreference();
+  const prefersReducedMotion = useReducedMotion();
   const showingTerminal =
     phase === "typeTerminal" ||
     phase === "terminalPause" ||
@@ -116,8 +118,20 @@ export default function Header() {
 
     if (!elements.length) return;
 
+    const contact = nav.find((item) => item.href.endsWith("#contacto"));
+    const updateActiveAtPageEnd = () => {
+      const atPageEnd =
+        window.innerHeight + window.scrollY >= document.body.offsetHeight - 50;
+      if (atPageEnd && contact) {
+        setActive(contact.href);
+        return true;
+      }
+      return false;
+    };
+
     const observer = new IntersectionObserver(
       (entries) => {
+        if (updateActiveAtPageEnd()) return;
         const visible = entries
           .filter((e) => e.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
@@ -130,8 +144,20 @@ export default function Header() {
       { rootMargin: "-25% 0px -55% 0px", threshold: [0.1, 0.4, 0.7] }
     );
 
+    const handleScroll = () => {
+      updateActiveAtPageEnd();
+    };
+
     elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleScroll);
+    updateActiveAtPageEnd();
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
+    };
   }, [pathname]);
 
   return (
@@ -178,6 +204,18 @@ export default function Header() {
               aria-label={l.label}
               onClick={() => setActive(l.href)}
             >
+              {active === l.href && (
+                <motion.span
+                  layoutId="active-pill"
+                  className="nav__active-pill"
+                  transition={
+                    prefersReducedMotion
+                      ? { duration: 0 }
+                      : { type: "spring", stiffness: 520, damping: 38, mass: 0.7 }
+                  }
+                />
+              )}
+              <span className="nav__active-dot" aria-hidden="true" />
               <span className={`nav__label${showingTerminal ? " mono" : ""}`}>
                 {display.links[index]}
               </span>

@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ProjectPreview from "@/components/ProjectPreview";
+import TypewriterText from "@/components/TypewriterText";
 import { projects } from "@/data/projects";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -34,8 +35,12 @@ export default async function ProjectPage({ params }: Props) {
         </Link>
 
         <div>
-          <h1>{p.title}</h1>
-          <p className="card__role mono">{p.role}</p>
+          <h1>
+            <TypewriterText text={p.title} speed={30} />
+          </h1>
+          <p className="card__role mono">
+            <TypewriterText text={p.role} speed={13} />
+          </p>
         </div>
 
         <ul className="badges" aria-label="Tecnologías">
@@ -49,22 +54,36 @@ export default async function ProjectPage({ params }: Props) {
         <ProjectPreview slug={p.slug} className="case__preview" />
 
         <section>
-          <h2>Problema</h2>
-          <p className="muted">{p.summary.problem}</p>
+          <h2>
+            <TypewriterText text="Problema" speed={30} />
+          </h2>
+          <p className="muted">
+            <TypewriterText text={p.summary.problem} speed={13} />
+          </p>
         </section>
 
         <section>
-          <h2>Solución</h2>
-          <p className="muted">{p.summary.solution}</p>
+          <h2>
+            <TypewriterText text="Solución" speed={30} />
+          </h2>
+          <p className="muted">
+            <TypewriterText text={p.summary.solution} speed={13} />
+          </p>
         </section>
 
         <section>
-          <h2>Decisiones de arquitectura</h2>
+          <h2>
+            <TypewriterText text="Decisiones de arquitectura" speed={30} />
+          </h2>
           <ul className="case__decisions">
             {p.decisions.map((d) => (
               <li key={d.title}>
-                <h3>{d.title}</h3>
-                <p className="muted">{d.detail}</p>
+                <h3>
+                  <TypewriterText text={d.title} speed={30} />
+                </h3>
+                <p className="muted">
+                  <TypewriterText text={d.detail} speed={13} />
+                </p>
               </li>
             ))}
           </ul>
