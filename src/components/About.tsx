@@ -30,6 +30,76 @@ export default function About() {
           </StaggerItem>
         ))}
       </StaggerGroup>
+      <div className="experience-log">
+        <p className="experience-log__heading mono">[ git log --oneline ]</p>
+        <ol className="experience-log__list">
+          <li className="experience-log__item">
+            <time className="experience-log__year mono" dateTime="2026">
+              2026
+            </time>
+            <div className="experience-log__content">
+              <h3 className="experience-log__title">
+                TuCarta3D <span>·</span>{" "}
+                <a href="https://tucarta3d.cl" target="_blank" rel="noreferrer">
+                  tucarta3d.cl
+                </a>
+              </h3>
+              <p>
+                <TypewriterText
+                  text="Arquitectura SaaS 3D/WebXR, defensa de tesis y rol CEO/CTO & Backend."
+                  speed={13}
+                />
+              </p>
+            </div>
+          </li>
+          <li className="experience-log__item">
+            <time className="experience-log__year mono" dateTime="2026">
+              2026
+            </time>
+            <div className="experience-log__content">
+              <h3 className="experience-log__title">Desarrollo Backend</h3>
+              <p>
+                <TypewriterText
+                  text="APIs REST con Next.js, TypeScript y ORM, control de versiones en Git."
+                  speed={13}
+                />
+              </p>
+            </div>
+          </li>
+          <li className="experience-log__item">
+            <time className="experience-log__year mono" dateTime="2025">
+              2025
+            </time>
+            <div className="experience-log__content">
+              <h3 className="experience-log__title">
+                Gestión &amp; Liderazgo Técnico
+              </h3>
+              <p>
+                <TypewriterText
+                  text="Coordinación Scrum/Kanban, revisión de código y estándares de equipo."
+                  speed={13}
+                />
+              </p>
+            </div>
+          </li>
+          <li className="experience-log__item">
+            <time className="experience-log__year mono" dateTime="2024">
+              2024
+            </time>
+            <div className="experience-log__content">
+              <h3 className="experience-log__title">
+                Ingeniería en Informática
+              </h3>
+              <p>
+                <TypewriterText
+                  text="Mención Desarrollo de Sistemas (PEV)."
+                  speed={13}
+                />
+              </p>
+            </div>
+          </li>
+        </ol>
+      </div>
     </section>
   );
 }

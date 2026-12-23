@@ -1974,6 +1974,77 @@ button {
   right: 0.9rem;
 }
 
+.experience-log {
+  margin-top: 2rem;
+}
+
+.experience-log__heading {
+  margin: 0;
+  color: #71717a;
+  font-size: 0.72rem;
+}
+
+.experience-log__list {
+  display: grid;
+  gap: 2rem;
+  margin: 0.5rem 0 0 0.25rem;
+  padding: 1.5rem 0 1.5rem 1.5rem;
+  border-left: 1px solid #26262b;
+}
+
+.experience-log__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 4ch minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.experience-log__item::before {
+  position: absolute;
+  top: 0.42rem;
+  left: calc(-1.5rem - 4px);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10b981;
+  content: "";
+}
+
+.experience-log__year {
+  color: #10b981;
+  font-size: 0.75rem;
+}
+
+.experience-log__title {
+  margin: 0;
+  color: var(--text);
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.experience-log__title span {
+  color: #71717a;
+}
+
+.experience-log__title a {
+  color: #a1a1aa;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.72rem;
+  font-weight: 400;
+  transition: color 0.15s ease;
+}
+
+.experience-log__title a:hover {
+  color: #10b981;
+}
+
+.experience-log__content > p {
+  margin: 0.3rem 0 0;
+  color: #aeb4be;
+  font-size: 0.84rem;
+  line-height: 1.6;
+}
+
 .contact-card {
   background: linear-gradient(180deg, rgba(20, 21, 24, 0.92) 0%, rgba(14, 15, 18, 0.96) 100%);
   border: 1px solid var(--border);
